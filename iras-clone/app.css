@@ -1,0 +1,310 @@
+/* ---------------------------------------------------------
+   Top Header Bar (.main-header) Fixes for Pixel Parity & Responsive Scaling
+   --------------------------------------------------------- */
+
+/* 1. Standard AdminLTE 2 header: exactly 50px tall on desktop */
+.main-header {
+  height: 50px;
+  max-height: 50px;
+  line-height: 50px;
+  overflow: visible;    /* dropdowns must escape */
+}
+
+/* Navbar sits inside header; must also be 50px */
+.main-header > .navbar {
+  min-height: 50px !important;
+  height: 50px !important;
+  margin-bottom: 0;
+  border: none;
+  border-radius: 0;
+}
+
+/* 2. Sidebar toggle — 20px icon + 15px all-round padding = 50px */
+.main-header .sidebar-toggle {
+  height: 50px !important;
+  padding: 15px !important;
+  line-height: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  float: left;
+  cursor: pointer;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+}
+.main-header .sidebar-toggle .material-icons {
+  font-size: 20px !important;
+  line-height: 1 !important;
+  width: 20px !important;
+  height: 20px !important;
+  vertical-align: middle !important;
+}
+
+/* 3. Logo container — 200px wide, 50px tall, flex centred */
+.main-header .logo {
+  width: 200px;
+  height: 50px !important;
+  line-height: 50px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 10px !important;
+  overflow: hidden !important;
+  transition: width 0.3s ease-in-out;
+  float: left;
+  text-align: center;
+}
+.main-header .logo .logo-lg {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+.main-header .logo .logo-mini {
+  display: none !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+/* Logo images — contained, proportional, vertically centred */
+.main-header .logo .iras-logo {
+  height: 42px !important;
+  max-height: 42px !important;
+  max-width: 100% !important;
+  width: auto !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  vertical-align: middle !important;
+}
+
+/* 4. Navbar margin matches logo width */
+.main-header > .navbar {
+  margin-left: 200px;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* ── Collapsed sidebar (desktop) ───────────────────────── */
+body.sidebar-mini.sidebar-collapse .main-header .logo {
+  width: 50px !important;
+  padding: 0 !important;
+}
+body.sidebar-mini.sidebar-collapse .main-header .logo .logo-lg {
+  display: none !important;
+}
+body.sidebar-mini.sidebar-collapse .main-header .logo .logo-mini,
+body.sidebar-mini.sidebar-collapse .main-header .logo > .logo-mini {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 50px !important;
+  height: 50px !important;
+  margin: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+body.sidebar-mini.sidebar-collapse .main-header .logo .logo-mini .iras-logo {
+  height: 36px !important;
+  max-height: 36px !important;
+  max-width: 42px !important;
+  width: auto !important;
+  margin: 0 auto !important;
+  display: block !important;
+}
+body.sidebar-mini.sidebar-collapse .main-header > .navbar {
+  margin-left: 50px !important;
+}
+
+/* Hide sidebar text in collapsed state */
+body.sidebar-mini.sidebar-collapse .sidebar-menu > li > a > span,
+body.sidebar-mini.sidebar-collapse .sidebar-menu > li.header {
+  display: none !important;
+}
+body.sidebar-mini.sidebar-collapse .main-sidebar {
+  width: 50px !important;
+  overflow: hidden !important;
+}
+body.sidebar-mini.sidebar-collapse .content-wrapper,
+body.sidebar-mini.sidebar-collapse .main-footer {
+  margin-left: 50px !important;
+}
+
+/* 5. User menu nav items — 50px height, vertically centred */
+.main-header .navbar-custom-menu .navbar-nav > li > a {
+  height: 50px !important;
+  line-height: 20px !important;
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+/* Dropdown opens flush below the 50px header */
+.main-header .navbar-custom-menu .navbar-nav > li.dropdown.user.user-menu > .dropdown-menu {
+  top: 50px !important;
+  right: 0 !important;
+  border-top-right-radius: 0 !important;
+  border-top-left-radius: 0 !important;
+  left: auto !important;
+}
+/* Avatar inside user menu */
+.main-header .navbar .nav > li.user-menu > a > .user-image {
+  height: 25px;
+  width: 25px;
+  margin-top: 0;
+  margin-right: 5px;
+  border-radius: 50%;
+}
+
+/* ── Mobile responsive (≤ 767px) ───────────────────────── */
+@media (max-width: 767px) {
+  /* Header stacks: logo on top (50px) + navbar below (50px) = 100px total */
+  .main-header {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .main-header .logo {
+    width: 100% !important;
+    float: none !important;
+    height: 50px !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+  .main-header > .navbar {
+    width: 100% !important;
+    float: none !important;
+    margin-left: 0 !important;
+    height: 50px !important;
+    min-height: 50px !important;
+  }
+
+  /* Content wrapper starts below stacked 100px header */
+  .content-wrapper,
+  .right-side,
+  .main-footer {
+    margin-left: 0 !important;
+  }
+
+  /* Mobile sidebar is hidden off-screen to the left */
+  .main-sidebar,
+  .left-side {
+    transform: translate(-200px, 0) !important;
+    transition: transform 0.3s ease-in-out;
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    padding-top: 100px !important; /* account for stacked 100px header */
+    min-height: 100vh !important;
+    z-index: 1000 !important;
+    width: 200px !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* When sidebar-open: slide sidebar in, push content right */
+  body.sidebar-open .main-sidebar,
+  body.sidebar-open .left-side {
+    transform: translate(0, 0) !important;
+  }
+  body.sidebar-open .content-wrapper,
+  body.sidebar-open .right-side,
+  body.sidebar-open .main-footer {
+    transform: translate(200px, 0) !important;
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Dark overlay behind open mobile sidebar */
+  body.sidebar-open::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 999;
+    pointer-events: none;
+  }
+
+  /* User dropdown on mobile: positioned below stacked navbar */
+  .main-header .navbar-custom-menu .navbar-nav > li.dropdown.user.user-menu > .dropdown-menu {
+    position: absolute !important;
+    top: 50px !important;
+    right: 0 !important;
+    left: auto !important;
+    max-width: 280px;
+  }
+
+  /* Content offset: stacked header is 100px */
+  .content-wrapper,
+  .right-side {
+    margin-left: 0 !important;
+  }
+
+  /* Notification drops below stacked header */
+  .simple-notification-wrapper.top {
+    top: 110px !important;
+  }
+}
+
+/* ── Global interactive helpers ─────────────────────────── */
+.simple-notification-wrapper {
+  pointer-events: none;
+}
+.simple-notification {
+  pointer-events: auto;
+  animation: snSlideIn 0.25s ease-out;
+}
+@keyframes snSlideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Clickable UI elements */
+app-evaluation-answerv2 .info-box-np,
+app-login .forgot,
+app-login .go-back,
+.mat-mdc-tab,
+.mat-mdc-select-trigger,
+.filter-chip,
+.dropdown.user.user-menu > a.dropdown-toggle,
+.sidebar-toggle,
+ac-setting .input-group-addon:last-child {
+  cursor: pointer;
+}
+
+/* Active Material tab underline */
+.mdc-tab--active .mdc-tab-indicator { opacity: 1; }
+.mdc-tab:not(.mdc-tab--active) .mdc-tab-indicator { opacity: 0; }
+
+/* CDK Overlay Dropdown Panel */
+.cdk-overlay-backdrop.iras-backdrop {
+  position: fixed; inset: 0; z-index: 1000; background: transparent;
+}
+.cdk-overlay-pane.iras-select-pane { position: fixed; z-index: 1001; }
+.iras-select-panel {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 5px 5px -3px rgba(0,0,0,.2), 0 8px 10px 1px rgba(0,0,0,.14), 0 3px 14px 2px rgba(0,0,0,.12);
+  max-height: 256px; overflow-y: auto; padding: 8px 0; min-width: 112px;
+}
+.iras-select-panel .mat-mdc-option:hover { background: rgba(0,0,0,0.04); }
+.iras-select-panel .mat-mdc-option.mdc-list-item--selected { background: rgba(63,81,181,0.08); color: #3f51b5; }
+.iras-select-empty { padding: 10px 16px; color: #888; font-size: 13px; }
+
+/* Faculty Evaluation radios/checkboxes */
+app-evaluation-answerv2 .mdc-radio__native-control:checked + .mdc-radio__background .mdc-radio__outer-circle {
+  border-color: #02b3ab !important;
+}
+app-evaluation-answerv2 .mdc-radio__native-control:checked + .mdc-radio__background .mdc-radio__inner-circle {
+  border-color: #02b3ab !important; transform: scale(0.5) !important;
+}
+app-evaluation-answerv2 .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background {
+  background-color: #02b3ab !important; border-color: #02b3ab !important;
+}
+app-evaluation-answerv2 .mdc-checkbox__native-control:checked ~ .mdc-checkbox__background .mdc-checkbox__checkmark {
+  opacity: 1 !important; color: #fff !important;
+}
+
+/* Native Material outline inputs */
+.mat-mdc-input-element:focus { outline: none; }
